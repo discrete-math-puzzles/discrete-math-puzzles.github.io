@@ -1,0 +1,26 @@
+extends ../layout.pug
+
+block pagetitle
+    title Crack the Code
+
+block title
+    div(class='container')
+        h1 Crack the Code
+        p(class='subtitle text-center') Reconstruct the code from its two-digit fragments.
+
+block container
+    ul(class='nav nav-tabs crack-code-tabs', role='tablist')
+        each level in [1, 2, 3, 4]
+            li(role='presentation' class=level === 1 ? 'active' : '')
+                a(href='#crack-code-level-' + level data-target='#crack-code-level-' + level role='tab' data-toggle='tab') Level #{level}
+
+    div(class='tab-content')
+        each level in [1, 2, 3, 4]
+            div(role='tabpanel' class='tab-pane crack-code-level ' + (level === 1 ? 'active' : '') data-level=level id='crack-code-level-' + level)
+                div(class='code-fragments' data-role='fragments' aria-label='Two-digit fragments')
+                div(class='code-board-wrap')
+                    div(class='code-board' data-role='board' aria-label='Code digits')
+                p(class='code-status sr-only' data-role='status' aria-live='polite')
+
+block append scripts
+    script(src='/javascripts/quiz/crack-the-code.js')

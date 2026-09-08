@@ -1,0 +1,138 @@
+.crack-code-level
+  max-width: 1040px
+  margin: 0 auto 35px
+  padding-top: 28px
+
+.code-fragments
+  display: flex
+  justify-content: center
+  flex-wrap: wrap
+  gap: 10px
+  min-height: 48px
+  margin: 0 auto 30px
+
+.code-fragment
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  min-width: 54px
+  height: 42px
+  padding: 0 11px
+  border: 2px solid #9aa9b5
+  border-radius: 7px
+  background: #f7f9fa
+  color: #334454
+  font: 600 22px/1 Arial, sans-serif
+  box-shadow: 0 2px 4px rgba(31, 45, 61, .1)
+  transition: color .18s, border-color .18s, background-color .18s, box-shadow .18s
+
+.code-fragment.is-found
+  border-color: #4cae4c
+  background: #5cb85c
+  color: #fff
+  box-shadow: 0 2px 7px rgba(76, 174, 76, .28)
+
+.code-board-wrap
+  overflow-x: auto
+  padding: 4px 4px 14px
+  -webkit-overflow-scrolling: touch
+
+.code-board
+  display: flex
+  justify-content: center
+  width: max-content
+  min-width: 100%
+  margin: 0 auto
+
+.code-digit-control
+  position: relative
+  display: grid
+  grid-template-rows: 38px 62px 38px
+  justify-items: center
+  width: 66px
+  flex: 0 0 66px
+
+.code-digit-control + .code-digit-control .code-digit
+  border-left: 0
+
+.code-digit-control:first-child .code-digit
+  border-radius: 9px 0 0 9px
+
+.code-digit-control:last-child .code-digit
+  border-radius: 0 9px 9px 0
+
+.code-digit
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 66px
+  height: 62px
+  border: 2px solid #34495e
+  background: #182733
+  color: #f2f8fb
+  font: 600 36px/1 "Courier New", monospace
+  text-shadow: 0 0 7px rgba(91, 192, 222, .65)
+  user-select: none
+
+.code-step
+  width: 44px
+  height: 32px
+  padding: 0
+  border: 0
+  border-radius: 6px
+  background: transparent
+  color: #5b6d7a
+  font-size: 20px
+  line-height: 30px
+  transition: color .15s, background-color .15s, transform .1s
+
+.code-step:hover,
+.code-step:focus
+  outline: none
+  color: #337ab7
+  background: #e9f4fb
+
+.code-step:active
+  transform: scale(.88)
+
+.code-step--up
+  align-self: start
+
+.code-step--down
+  align-self: end
+
+.crack-code-tabs li.success a
+  color: #5cb85c !important
+  font-weight: bold
+
+@media only screen and (max-width: 720px)
+  .crack-code-level
+    padding-top: 22px
+
+  .code-fragments
+    gap: 7px
+    margin-bottom: 22px
+
+  .code-fragment
+    min-width: 48px
+    height: 38px
+    padding: 0 9px
+    font-size: 20px
+
+  .code-board
+    justify-content: flex-start
+
+  .code-digit-control
+    grid-template-rows: 36px 56px 36px
+    width: 58px
+    flex-basis: 58px
+
+  .code-digit
+    width: 58px
+    height: 56px
+    font-size: 32px
+
+  .code-step
+    width: 42px
+    height: 32px
+    font-size: 18px
