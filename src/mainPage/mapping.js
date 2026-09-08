@@ -35,6 +35,7 @@ const items = [
     {title: 'Bridges', id: 'bridges', tags: [TAGS.graphs, TAGS.algorithms]},
     {title: 'Chessboard tiling', id: 'chessboard-tiling', tags: [TAGS.proofs]},
     {title: 'Cut the figure', id: 'cut-the-figure', tags: [TAGS.proofs]},
+    {title: 'Domino Tiles', id: 'domino-tiles', tags: [TAGS.discretemath, TAGS.algorithms, TAGS.graphs]},
     {title: 'Find the number 2', id: 'find-number-2', tags: [TAGS.proofs]},
     {title: 'Find the number', id: 'find-number', tags: [TAGS.proofs]},
     {title: 'Florin coins', id: 'florin-coins', tags: [TAGS.proofs, TAGS.optimality]},

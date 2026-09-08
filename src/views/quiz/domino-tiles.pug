@@ -1,0 +1,30 @@
+extends ../layout.pug
+
+block pagetitle
+    title Domino Tiles
+
+block title
+    div(class='container')
+        h1 Domino Tiles
+        p(class='subtitle text-center') Arrange the domino tiles in a row so that adjacent tiles have matching numbers.
+
+block container
+    ul(class='nav nav-tabs domino-tabs', role='tablist')
+        each level in [1, 2, 3, 4]
+            li(role='presentation' class=level === 1 ? 'active' : '')
+                a(href='#domino-level-' + level data-target='#domino-level-' + level role='tab' data-toggle='tab') Level #{level}
+
+    div(class='tab-content')
+        each level in [1, 2, 3, 4]
+            div(role='tabpanel' class='tab-pane domino-level ' + (level === 1 ? 'active' : '') data-level=level id='domino-level-' + level)
+                p(class='domino-help text-center') Drag every tile into the chain. Click or tap a tile to flip it.
+                div(class='domino-bank' data-role='bank' aria-label='Available domino tiles')
+                div(class='domino-chain-wrap')
+                    div(class='domino-chain' data-role='chain' aria-label='Domino chain')
+                p(class='domino-status sr-only' data-role='status' aria-live='polite')
+                p(class='text-center domino-actions')
+                    button(type='button' class='btn btn-default impossible') It's impossible
+                    button(type='button' class='btn btn-info reset') Reset
+
+block append scripts
+    script(src='/javascripts/quiz/domino-tiles.js')

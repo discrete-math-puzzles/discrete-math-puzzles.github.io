@@ -1,0 +1,318 @@
+.domino-level
+  max-width: 1050px
+  margin: 0 auto 35px
+  padding-top: 22px
+
+.domino-help
+  margin-bottom: 20px
+  color: #555
+
+.domino-bank
+  min-height: 116px
+  padding: 10px 14px
+  display: flex
+  align-items: center
+  justify-content: center
+  flex-wrap: wrap
+  gap: 12px
+  border: 2px solid #d9e1e8
+  border-radius: 10px
+  background: #f7fafc
+  transition: border-color .15s, background-color .15s
+
+.domino-bank.is-drop-target
+  border-color: #5bc0de
+  background: #eefaff
+
+.domino-bank-empty
+  color: #777
+  font-size: 14px
+
+.domino-tile
+  width: 52px
+  height: 96px
+  padding: 0
+  display: flex
+  flex-direction: column
+  flex: 0 0 auto
+  overflow: hidden
+  border: 2px solid #34495e
+  border-radius: 7px
+  background: #fffdf8
+  color: #1f2d3d
+  box-shadow: 0 3px 7px rgba(31, 45, 61, .16)
+  font: 600 22px/1 Arial, sans-serif
+  cursor: grab
+  touch-action: none
+  user-select: none
+  -webkit-user-select: none
+  transition: box-shadow .15s, transform .15s, opacity .15s
+
+.domino-tile:hover,
+.domino-tile:focus
+  outline: none
+  box-shadow: 0 0 0 3px rgba(91, 192, 222, .3), 0 4px 9px rgba(31, 45, 61, .18)
+
+.domino-tile:active
+  cursor: grabbing
+
+.domino-tile.is-dragging
+  opacity: .4
+
+.domino-tile--horizontal
+  width: 96px
+  height: 52px
+  flex-direction: row
+  box-shadow: 0 2px 5px rgba(31, 45, 61, .14)
+
+.domino-half
+  position: relative
+  display: flex
+  align-items: center
+  justify-content: center
+  flex: 1 1 50%
+  min-width: 0
+  min-height: 0
+  transition: background-color .15s, color .15s
+
+.domino-pips
+  width: 72%
+  height: 72%
+  display: grid
+  grid-template-columns: repeat(3, 1fr)
+  grid-template-rows: repeat(3, 1fr)
+
+.domino-pip
+  width: 7px
+  height: 7px
+  align-self: center
+  justify-self: center
+  border-radius: 50%
+  background: currentColor
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .28)
+
+.domino-pip--1,
+.domino-pip--4,
+.domino-pip--7
+  grid-column: 1
+
+.domino-pip--2,
+.domino-pip--5,
+.domino-pip--8
+  grid-column: 2
+
+.domino-pip--3,
+.domino-pip--6,
+.domino-pip--9
+  grid-column: 3
+
+.domino-pip--1,
+.domino-pip--2,
+.domino-pip--3
+  grid-row: 1
+
+.domino-pip--4,
+.domino-pip--5,
+.domino-pip--6
+  grid-row: 2
+
+.domino-pip--7,
+.domino-pip--8,
+.domino-pip--9
+  grid-row: 3
+
+.domino-tile:not(.domino-tile--horizontal) .domino-half + .domino-half
+  border-top: 2px solid #34495e
+
+.domino-tile--horizontal .domino-half + .domino-half
+  border-left: 2px solid #34495e
+
+.domino-half.is-mismatch
+  color: #a21c14
+  background: #ffd9d6
+
+.domino-chain-wrap
+  margin: 28px 0 22px
+  overflow-x: auto
+  padding: 5px 2px 12px
+
+.domino-chain
+  position: relative
+  z-index: 0
+  width: max-content
+  min-width: 100%
+  display: flex
+  justify-content: center
+
+.domino-slot
+  position: relative
+  width: 96px
+  height: 52px
+  flex: 0 0 96px
+  border: 2px dashed #aebbc6
+  background: repeating-linear-gradient(135deg, #f8fafb, #f8fafb 7px, #f1f5f7 7px, #f1f5f7 14px)
+  transition: border-color .15s, background-color .15s
+
+.domino-slot:first-child
+  border-radius: 8px 0 0 8px
+
+.domino-slot:last-child
+  border-radius: 0 8px 8px 0
+
+.domino-slot + .domino-slot
+  border-left: 0
+
+.domino-slot.is-drop-target
+  border-color: #5bc0de
+  background: #e7f8fd
+
+.domino-slot .domino-tile
+  position: absolute
+  left: -2px
+  top: -2px
+
+.domino-drag-ghost
+  position: fixed !important
+  z-index: 2000
+  margin-left: -48px
+  margin-top: -26px
+  pointer-events: none
+  opacity: .82
+  transform: rotate(-3deg) scale(.96)
+
+.domino-actions .btn
+  margin: 0 5px 8px
+
+.domino-tabs li.success a
+  color: #5cb85c !important
+  font-weight: bold
+
+@media only screen and (max-width: 720px)
+  .domino-level
+    padding-top: 16px
+
+  .domino-help
+    margin-bottom: 14px
+
+  .domino-bank
+    min-height: 105px
+    padding: 9px
+    gap: 8px
+
+  .domino-tile
+    width: 46px
+    height: 84px
+
+  .domino-pip
+    width: 6px
+    height: 6px
+
+  .domino-chain-wrap
+    overflow: visible
+    margin: 22px 0 18px
+    padding: 5px 0
+
+  .domino-chain
+    min-width: 0
+    width: 258px
+    margin: 0 auto
+    display: grid
+    grid-template-columns: repeat(3, 86px)
+    row-gap: 22px
+
+  .domino-slot
+    width: 86px
+    height: 46px
+    border-radius: 0
+
+  .domino-slot .domino-tile
+    width: 86px
+    height: 46px
+
+  .domino-slot:nth-child(1)
+    grid-column: 1
+    grid-row: 1
+    border-radius: 7px 0 0 7px
+
+  .domino-slot:nth-child(2)
+    grid-column: 2
+    grid-row: 1
+
+  .domino-slot:nth-child(3)
+    grid-column: 3
+    grid-row: 1
+    border-radius: 0 7px 7px 0
+
+  .domino-slot:nth-child(4)
+    grid-column: 3
+    grid-row: 2
+    border-radius: 0 7px 7px 0
+
+  .domino-slot:nth-child(5)
+    grid-column: 2
+    grid-row: 2
+
+  .domino-slot:nth-child(6)
+    grid-column: 1
+    grid-row: 2
+    border-radius: 7px 0 0 7px
+
+  .domino-slot:nth-child(7)
+    grid-column: 1
+    grid-row: 3
+    border-left: 2px dashed #aebbc6
+    border-radius: 7px 0 0 7px
+
+  .domino-slot:nth-child(8)
+    grid-column: 2
+    grid-row: 3
+
+  .domino-slot:nth-child(9)
+    grid-column: 3
+    grid-row: 3
+    border-radius: 0 7px 7px 0
+
+  .domino-slot:nth-child(4),
+  .domino-slot:nth-child(5),
+  .domino-slot:nth-child(6)
+    border-left: 2px dashed #aebbc6
+
+  .domino-slot:nth-child(5),
+  .domino-slot:nth-child(6)
+    border-right: 0
+
+  .domino-slot:nth-child(n+4):nth-child(-n+6) .domino-tile
+    flex-direction: row-reverse
+
+  .domino-slot:nth-child(n+4):nth-child(-n+6) .domino-tile .domino-half + .domino-half
+    border-left: 0
+    border-right: 2px solid #34495e
+
+  .domino-slot:nth-child(3):not(:last-child)::after,
+  .domino-slot:nth-child(6):not(:last-child)::after
+    content: ''
+    position: absolute
+    z-index: -1
+    top: 50%
+    width: 17px
+    height: 68px
+    border: 2px dashed #aebbc6
+
+  .domino-slot:nth-child(3):not(:last-child)::after
+    left: 100%
+    border-left: 0
+    border-radius: 0 12px 12px 0
+
+  .domino-slot:nth-child(6):not(:last-child)::after
+    right: 100%
+    border-right: 0
+    border-radius: 12px 0 0 12px
+
+@media only screen and (max-width: 340px)
+  .domino-chain
+    width: 240px
+    grid-template-columns: repeat(3, 80px)
+
+  .domino-slot,
+  .domino-slot .domino-tile
+    width: 80px
