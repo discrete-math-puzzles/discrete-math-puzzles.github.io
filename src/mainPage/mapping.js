@@ -26,6 +26,7 @@ const TAGS = {
 };
 
 const items = [
+    {title: 'Assemble a Genome', id: 'assemble-a-genome', tags: [TAGS.discretemath, TAGS.algorithms, TAGS.graphs]},
     {title: 'Antimagic square', id: 'antimagic-square', tags: [TAGS.proofs]},
     {title: 'Antivirus system', id: 'antivirus-system', tags: [TAGS.graphs, TAGS.algorithms]},
     {title: 'Car Fueling', id: 'car-fueling', tags: [TAGS.algorithms, TAGS.greedy]},

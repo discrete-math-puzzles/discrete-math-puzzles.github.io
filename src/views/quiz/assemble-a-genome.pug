@@ -1,0 +1,26 @@
+extends ../layout.pug
+
+block pagetitle
+    title Assemble a Genome
+
+block title
+    div(class='container')
+        h1 Assemble a Genome
+        p(class='subtitle text-center') Assemble a genome from its short fragments, given in arbitrary order.
+
+block container
+    ul(class='nav nav-tabs genome-tabs', role='tablist')
+        each level in [1, 2, 3]
+            li(role='presentation' class=level === 1 ? 'active' : '')
+                a(href='#genome-level-' + level data-target='#genome-level-' + level role='tab' data-toggle='tab') Level #{level}
+
+    div(class='tab-content')
+        each level in [1, 2, 3]
+            div(role='tabpanel' class='tab-pane genome-level ' + (level === 1 ? 'active' : '') data-level=level id='genome-level-' + level)
+                div(class='genome-fragments' data-role='fragments' aria-label='Genome fragments')
+                div(class='genome-board-wrap')
+                    div(class='genome-board' data-role='board' aria-label='Genome sequence')
+                p(class='genome-status sr-only' data-role='status' aria-live='polite')
+
+block append scripts
+    script(src='/javascripts/quiz/assemble-a-genome.js')
