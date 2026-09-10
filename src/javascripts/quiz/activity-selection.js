@@ -9,7 +9,8 @@ $(function() {
     var SELECTED_IDS = {
         0: [],
         1: [],
-        2: []
+        2: [],
+        3: []
     };
     var LEVELS = [
         {
@@ -19,6 +20,15 @@ $(function() {
                 6: [15, 24]
             },
             answer: 2
+        },
+        {
+            items: {
+                4: [0, 7],
+                3: [1, 2],
+                2: [3, 4],
+                1: [5, 6]
+            },
+            answer: 3
         },
         {
             items: {

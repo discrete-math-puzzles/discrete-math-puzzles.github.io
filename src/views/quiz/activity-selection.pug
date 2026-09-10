@@ -12,12 +12,12 @@ block container
     ul(class='nav nav-tabs', role='tablist')
         li(role='presentation', class='active')
             a(href data-target='#level0' role='tab' data-toggle='tab') Level 1 (k = 3)
-        each val,i in ['k = 7', 'k = 12']
+        each val,i in ['k = 4', 'k = 7', 'k = 12']
             li(role='presentation')
                 a(href data-target='#level' + (i + 1) role='tab' data-toggle='tab') Level #{i+2} (#{val})
 
     div(class='tab-content activity-selection')
-        each val,i in ['k = 3', 'k = 7', 'k = 12']
+        each val,i in ['k = 3', 'k = 4', 'k = 7', 'k = 12']
             div(role='tabpanel', class='tab-pane' + (i == 0 ? ' active' : ''), id='level' + i)
                 div(class='center text-center')
                     .wrapper
