@@ -1,5 +1,4 @@
 .genome-level
-  max-width: 1100px
   margin: 0 auto 35px
   padding-top: 28px
 
@@ -34,6 +33,7 @@
   box-shadow: 0 2px 7px rgba(76, 174, 76, .28)
 
 .genome-board-wrap
+  width: 100%
   overflow-x: auto
   padding: 4px 4px 14px
   -webkit-overflow-scrolling: touch
@@ -41,16 +41,16 @@
 .genome-board
   display: flex
   justify-content: center
-  width: max-content
-  min-width: 100%
+  width: 100%
+  min-width: 0
   margin: 0 auto
 
 .genome-symbol-control
   display: grid
   grid-template-rows: 38px 62px 38px
   justify-items: center
-  width: 62px
-  flex: 0 0 62px
+  min-width: 0
+  flex: 1 1 0
 
 .genome-symbol-control + .genome-symbol-control .genome-symbol
   border-left: 0
@@ -65,7 +65,7 @@
   display: flex
   align-items: center
   justify-content: center
-  width: 62px
+  width: 100%
   height: 62px
   border: 2px solid #27404a
   background: #162c34
@@ -90,7 +90,7 @@
   text-shadow: 0 0 8px rgba(255, 125, 140, .5)
 
 .genome-step
-  width: 42px
+  width: min(42px, 100%)
   height: 32px
   padding: 0
   border: 0
@@ -134,20 +134,13 @@
     padding: 0 9px
     font-size: 18px
 
-  .genome-board
-    justify-content: flex-start
-
   .genome-symbol-control
     grid-template-rows: 36px 56px 36px
-    width: 54px
-    flex-basis: 54px
 
   .genome-symbol
-    width: 54px
     height: 56px
-    font-size: 30px
+    font-size: clamp(16px, 7vw, 30px)
 
   .genome-step
-    width: 40px
     height: 32px
-    font-size: 18px
+    font-size: clamp(11px, 4vw, 18px)
